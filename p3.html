@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudioLabs | Interactive Dashboard</title>
+    <style>
+        /* ==========================================
+           1. CORE MARKUP & ARCHITECTURE LAYOUT
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Fixed center width restriction box */
+        .workspace-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        /* Header block mapping */
+        header {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 30px;
+            border-bottom: 4px solid #3b82f6;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Interactive workspace view */
+        .interactive-body {
+            padding: 30px;
+        }
+
+        .intro-text {
+            color: #475569;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        /* Controls / Interaction triggers wrapper */
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        /* Primary action element state modifier */
+        .btn-active {
+            background-color: #3b82f6;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .btn-active:hover {
+            background-color: #2563eb;
+            border-color: #1d4ed8;
+        }
+
+        /* Dynamic Content Target Area */
+        .display-board {
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 24px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Interactive target state modification classes */
+        .display-board h3 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .display-board p {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        /* JavaScript triggered state adjustments */
+        .state-alert {
+            background-color: #fef2f2;
+            border-color: #f87171;
+        }
+        .state-alert h3 { color: #991b1b; }
+        .state-alert p { color: #b91c1c; }
+
+        .state-success {
+            background-color: #f0fdf4;
+            border-color: #4ade80;
+        }
+        .state-success h3 { color: #166534; }
+        .state-success p { color: #15803d; }
+
+        /* System Operations Activity Log Component */
+        .activity-log {
+            margin-top: 30px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 24px;
+        }
+
+        .activity-log h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .log-feed {
+            background-color: #1e293b;
+            color: #38bdf8;
+            font-family: monospace;
+            font-size: 0.85rem;
+            padding: 14px;
+            border-radius: 6px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+        
+        .log-entry::before {
+            content: "> ";
+            color: #f43f5e;
+        }
+
+        /* Footer context box */
+        footer {
+            background-color: #f1f5f9;
+            padding: 20px 30px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        footer span {
+            color: #10b981;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="workspace-container">
+        <header>
+            <h1>Client-Side Interaction Workspace</h1>
+            <p>DOM Mutation Strategy & Programmatic Event Listeners</p>
+        </header>
+
+        <main class="interactive-body">
+            <p class="intro-text">
+                Use the operational trigger controls below to update the system state. The application listens for pointer input, captures execution contexts, and transforms the DOM tree node properties dynamically.
+            </p>
+
+            <div class="controls-row">
+                <button type="button" class="btn btn-active js-trigger-route" data-view="default">Reset Default View</button>
+                <button type="button" class="btn js-trigger-route" data-view="update">Modify Record Info</button>
+                <button type="button" class="btn js-trigger-route" data-view="alert">Trigger System Alert</button>
+            </div>
+
+            <section class="display-board js-display-board">
+                <h3>Initial State Loaded</h3>
+                <p>The system interface is ready for tracking operations. Select a control module switch action above to run standard pipeline tasks.</p>
+            </section>
+
+            <section class="activity-log">
+                <h4>Console Event Stream Log</h4>
+                <div class="log-feed js-log-feed">
+                    <div class="log-entry">Application thread context mounted successfully.</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 DecodeLabs internship project 3.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Wrapping implementation details securely to shield global scope allocation
+        (function () {
+            'use strict';
+
+            // 1. Core Data Repository (State Map)
+            const contentDataMap = {
+                default: {
+                    title: "Initial State Loaded",
+                    description: "The system interface is ready for tracking operations. Select a control module switch action above to run standard pipeline tasks.",
+                    cssClass: ""
+                },
+                update: {
+                    title: "Database Summary Refreshed",
+                    description: "Data fields updated successfully. Visual interface components were dynamically updated via client-side tree operations.",
+                    cssClass: "state-success"
+                },
+                alert: {
+                    title: "Critical System Attention Required",
+                    description: "Connection thresholds restricted. Review operational privileges if connection configurations drop below safe limits.",
+                    cssClass: "state-alert"
+                }
+            };
+
+            // 2. DOM Node Element Queries
+            const controlButtons = document.querySelectorAll('.js-trigger-route');
+            const displayBoard = document.querySelector('.js-display-board');
+            const logFeed = document.querySelector('.js-log-feed');
+
+            // 3. System Helper Utilities
+            function createLogMessage(activityText) {
+                const timestamp = new Date().toLocaleTimeString();
+                const logItem = document.createElement('div');
+                logItem.className = 'log-entry';
+                logItem.textContent = `[${timestamp}] ${activityText}`;
+                
+                logFeed.appendChild(logItem);
+                logFeed.scrollTop = logFeed.scrollHeight; // Auto-scroll to lowest point
+            }
+
+            function updateActiveButtonState(clickedButton) {
+                controlButtons.forEach(button => button.classList.remove('btn-active'));
+                clickedButton.classList.add('btn-active');
+            }
+
+            function runViewMutation(viewKey) {
+                const targetData = contentDataMap[viewKey];
+                
+                if (!targetData) return;
+
+                // Clear styling override states safely
+                displayBoard.className = 'display-board js-display-board';
+                
+                // Introduce designated visual status updates if available
+                if (targetData.cssClass) {
+                    displayBoard.classList.add(targetData.cssClass);
+                }
+
+                // Modify text content layout safe nodes directly
+                displayBoard.querySelector('h3').textContent = targetData.title;
+                displayBoard.querySelector('p').textContent = targetData.description;
+
+                createLogMessage(`Render view mutated to: "${viewKey}"`);
+            }
+
+            // 4. Central Event Controller Action Route Handler
+            function handleInteractionClick(event) {
+                const selectedButton = event.currentTarget;
+                const selectedViewKey = selectedButton.getAttribute('data-view');
+
+                createLogMessage(`Pointer interaction intercepted on node component.`);
+                
+                updateActiveButtonState(selectedButton);
+                runViewMutation(selectedViewKey);
+            }
+
+            // 5. Connect Operational Framework Infrastructure Listeners
+            controlButtons.forEach(button => {
+                button.addEventListener('click', handleInteractionClick);
+            });
+
+            createLogMessage("Event routing listeners verified and securely allocated.");
+        })();
+    </script>
+</body>
+</html>

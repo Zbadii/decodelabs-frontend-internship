@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecodeLabs | Digital Architecture & Design</title>
+    <style>
+        /* ==========================================
+           CSS ENGINEERING & BOX MODEL LOGIC
+           ========================================== */
+        
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- HEADER NAVIGATION (Height: 80px) --- */
+        .header-nav-01 {
+            height: 80px; 
+            width: 100%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container h2 {
+            color: #2b7a78;
+            font-weight: 700;
+        }
+
+        .header-nav-01 nav a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 600;
+            margin-left: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .header-nav-01 nav a:hover {
+            color: #2b7a78;
+        }
+
+        /* --- HERO SECTION (Padding: 120px 0) --- */
+        .hero-container {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #ffffff;
+            text-align: center;
+            padding: 120px 20px; 
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #1e3a8a;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* --- MAIN CONTENT GRID (Max Width: 1200px) --- */
+        .cont-cooles {
+            max-width: 1200px; 
+            margin: 60px auto; 
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr; 
+            gap: 24px; 
+        }
+
+        /* 4-Module Card Layout Inside Article Area */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(278px, 1fr)); 
+            gap: 24px;
+        }
+
+        .module-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-placeholder {
+            background-color: #cbd5e1;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #475569;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .text-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .text-content h3 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        /* --- SIDEBAR PANEL --- */
+        .sidebar-panel {
+            background-color: #def2f1;
+            border-left: 5px solid #2b7a78;
+            padding: 30px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .sidebar-panel h3 {
+            color: #2b7a78;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-panel ul {
+            list-style: none;
+        }
+
+        .sidebar-panel ul li {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            min-height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .contact-info-block p {
+            margin-bottom: 10px;
+        }
+
+        .contact-info-block strong {
+            color: #38bdf8;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 900px) {
+            .cont-cooles {
+                grid-template-columns: 1fr; 
+            }
+            
+            .header-nav-01 {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER NAVIGATION SECTION -->
+    <header class="header-nav-01">
+        <div class="logo-container">
+            <h2>DecodeLabs</h2>
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-container">
+        <div class="hero-content">
+            <h1>We build clean digital experiences.</h1>
+            <p>From visual mockups to structural code, we focus on layouts that just work.</p>
+            <a href="#" class="cta-btn">View Our Work</a>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT GRID -->
+    <main class="cont-cooles">
+        
+        <!-- Semantic Article Container -->
+        <article class="grid-layout">
+            <!-- Card 1 -->
+            <div class="module-card">
+                <div class="image-placeholder">PROJECT ALPHA</div>
+                <div class="text-content">
+                    <h3>Clean UI Design</h3>
+                    <p>We build interfaces that look good and feel intuitive. No unnecessary clutter, just focus on what matters to your users.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="module-card">
+                <div class="image-placeholder">PROJECT BETA</div>
+                <div class="text-content">
+                    <h3>Responsive Layouts</h3>
+                    <p>Your site should work everywhere. We test across phones, tablets, and desktops to make sure the transition is seamless.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="module-card">
+                <div class="image-placeholder">PROJECT GAMMA</div>
+                <div class="text-content">
+                    <h3>Semantic Code</h3>
+                    <p>Writing organized, standard-compliant HTML means search engines can find you faster and screen readers can crawl your pages easily.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="module-card">
+                <div class="image-placeholder">PROJECT DELTA</div>
+                <div class="text-content">
+                    <h3>Performance First</h3>
+                    <p>We avoid heavy frameworks when basic, clever styling logic can do the job better. Fast load times are our baseline standard.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Semantic Sidebar Container -->
+        <aside class="sidebar-panel">
+            <h3>Core Principles</h3>
+            <ul>
+                <li><strong>Content First:</strong> Design should always serve the copy, not the other way around.</li>
+                <li><strong>Keep It Simple:</strong> Don't give users twenty options when three clear paths will do. Avoid distractions.</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer>
+        <div class="contact-info-block">
+            <p>&copy; 2026 DecodeLabs internship project 1.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

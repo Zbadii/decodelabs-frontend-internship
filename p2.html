@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Studio | Responsive Showcase</title>
+    <style>
+        /* ==========================================
+           1. RESET & BASE VARIABLE LOGIC
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           2. MOBILE-FIRST BASE LAYOUT (Under 768px)
+           ========================================== */
+        
+        /* Navigation - Switches to a stacked block column on mobile */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #3b82f6;
+        }
+
+        /* Hero Section - Scaled down text and tighter padding for mobile viewports */
+        .hero {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #ffffff;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-inner h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .hero-inner p {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 24px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: #ffffff;
+            padding: 12px 28px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+
+        /* Main Workspace Content Area */
+        main {
+            padding: 40px 20px;
+        }
+
+        /* Work Grid - Stacks cards into 1 single fluid column automatically on mobile */
+        .work-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-visual {
+            background-color: #cbd5e1;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        /* Sidebar Insights Panel */
+        .insights-panel {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            border-radius: 8px;
+        }
+
+        .insights-panel h2 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+
+        .insight-list {
+            list-style: none;
+        }
+
+        .insight-item {
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .insight-item strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Footer Element */
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        footer span {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+
+        /* ==========================================
+           3. TABLET & DESKTOP MEDIA QUERY OVERRIDES
+              "Breakpoints are Bridges, Not Fences" (>=768px)
+           ========================================== */
+        @media (min-width: 768px) {
+            
+            /* Horizontal row layout transformation for navigation layout */
+            .nav-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 40px;
+                height: 80px;
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 0;
+            }
+
+            /* Expanded presentation styling for high-res hero space */
+            .hero {
+                padding: 100px 40px;
+            }
+
+            .hero-inner h1 {
+                font-size: 3.25rem;
+                margin-bottom: 16px;
+            }
+
+            .hero-inner p {
+                font-size: 1.2rem;
+                margin-bottom: 32px;
+                max-width: 650px;
+            }
+
+            /* Responsive content structure mapping split rows (2-column master) */
+            main {
+                max-width: 1200px;
+                margin: 40px auto;
+                padding: 0 40px;
+                display: grid;
+                grid-template-columns: 2.5fr 1fr;
+                gap: 32px;
+            }
+
+            /* Work Grid morphs seamlessly into a 2-column matrix arrangement */
+            .work-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+                margin-bottom: 0;
+            }
+
+            /* Structural adjustment to balance right side profile heights */
+            .insights-panel {
+                height: max-content;
+                position: sticky;
+                top: 112px; /* Pull dynamic sticky point safely past fixed nav height */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">StudioLabs</div>
+            <nav>
+                <a href="#work">Our Work</a>
+                <a href="#about">Process</a>
+                <a href="#insights">Insights</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Engineered for Every Device.</h1>
+            <p>We build lightweight, fluid interfaces that adapt automatically to desktop monitors, mobile phone displays, and everything between.</p>
+            <a href="#work" class="btn-primary">Explore Projects</a>
+        </div>
+    </section>
+
+    <main>
+        
+        <section id="work" class="work-grid">
+            
+            <article class="card">
+                <div class="card-visual">PREVIEW // PORTAL WEB</div>
+                <div class="card-body">
+                    <h3>Enterprise Portals</h3>
+                    <p>Optimizing heavy user workflows into modern, responsive spaces that load fast on cellular connections and look sharp on ultra-wide screens.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-visual">PREVIEW // ECOMMERCE SYSTEM</div>
+                <div class="card-body">
+                    <h3>Fluid Retail Platforms</h3>
+                    <p>Designing drop-off proof transactional interfaces. Micro-layouts adjust columns based on screen orientation to ensure high checkout metrics.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-visual">PREVIEW // DATA PLATFORM</div>
+                <div class="card-body">
+                    <h3>Analytical Dashboards</h3>
+                    <p>Condensing heavy graphics and complex data views into neat, linear components when loaded on limited mobile screens.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-visual">PREVIEW // CONTENT DESIGN</div>
+                <div class="card-body">
+                    <h3>Publishing Frameworks</h3>
+                    <p>Prioritizing reading comfort above everything. Content scales naturally across multi-column magazine setups or single-column mobile readers.</p>
+                </div>
+            </article>
+
+        </section>
+
+        <aside id="insights" class="insights-panel">
+            <h2>Design Standards</h2>
+            <ul class="insight-list">
+                <li class="insight-item">
+                    <strong>Mobile-First Baseline</strong>
+                    Core styles handle tight layouts efficiently without unnecessary layout inheritance issues.
+                </li>
+                <li class="insight-item">
+                    <strong>Content Breakpoints</strong>
+                    We don't match specific device frames. Layout adjustments are triggered when the text container needs room to breathe.
+                </li>
+                <li class="insight-item">
+                    <strong>Performance First</strong>
+                    Clean CSS rules eliminate heavy JS recalculations, leading to smoother scrolling and improved battery performance.
+                </li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DecodeLabs internship project 2.</p>
+    </footer>
+
+</body>
+</html>
